@@ -1,6 +1,6 @@
 # STAR_STATUS.md — Behavioral (STAR) daily practice (SINGLE SOURCE OF TRUTH for STAR)
 
-Last Updated: 2026-11-24 (Q3 attempt 2 = 4/8 - real mistake named: didn't escalate)
+Last Updated: 2026-11-25 (Q4 attempt 1 = 3/8 - founder story = HAS authority, wrong question; retry after break)
 Linked from: STATUS.md -> "STAR DAILY" line (this file lives at repo root)
 
 ## WHY
@@ -20,7 +20,7 @@ answering before thinking, too much "we", no number in the Result.
 - R (~20s): a number + one line of what I learned.
 
 ## CURRENT POSITION
-Next: **Q4 — led without formal authority**
+Next: **Q4 — led without formal authority (attempt 2)** - pick a story where the people did NOT report to me (other team / peer / principal / my manager). Candidate: getting other teams to adopt % rollouts after Q2's approval.
 
 ## LADDER (10 questions)
 | # | Question | Likely story | Score | Status |
@@ -28,11 +28,11 @@ Next: **Q4 — led without formal authority**
 | 1 | Hard production performance problem | Oracle -> MongoDB cart, primary CPU 85% (checkout p99 = backup) | 3/8 -> 5/8 | banked; retry cold in 2nd pass |
 | 2 | Disagreed with a senior engineer/manager | Scan & Go fuel: % traffic split via Lua on Torbit gateway | 3/8 | banked; fill 2 numbers, retry cold in 2nd pass |
 | 3 | A failure or mistake | Scan & Go FUEL module: cache logic moved to DB -> DB outage | 3/8 -> 4/8 | banked; fill 2 numbers, retry cold in 2nd pass |
-| 4 | Led without formal authority | | | |
+| 4 | Led without formal authority | TBD (attempt 1 used YUNextGenAI founder story - mismatch) | 3/8 | in progress |
 | 5 | Delivered under a tight deadline | | | |
 | 6 | Ambiguous requirements | Autodesk marketing copilot | | |
 | 7 | Influenced a technical decision across teams | | | |
-| 8 | Learned a new technology quickly | GenAI/agents at Autodesk | | |
+| 8 | Learned a new technology quickly | GenAI/agents at Autodesk; ALT: YUNextGenAI cold-email agent (LinkedIn leads -> lead-gen 250/day -> validate vs golden dataset -> graph dataset -> 3 domains + custom templates -> 3 clients onboarded) | | |
 | 9 | Difficult stakeholder | | | |
 | 10 | Mentored someone / raised the team's bar | | | |
 
@@ -67,3 +67,4 @@ Result: latency back to <number>, no repeat outage. What I learned: as the owner
 - 2026-11-23: Q2 attempt 1 = 3/8 (S1 T0 A1 R1). Strong technical core (Lua in 8h, cookie-pinned 24h blue/green split, org-wide adoption). Fixes: S needs the stake (all-or-nothing releases); T was actions - say what I owned; NEVER say 'skipped my manager / pressured them' as a win - turn it into the lesson; NEVER mention the layoff or the manager's motives in an interview; R needs a number.
 - 2026-11-24: Q3 attempt 1 = 3/8 (S1 T0 A1 R1). Story told was someone ELSE's decision failing (principal moved cache logic to DB) - for a mistake question that sounds like blame. Fixes: name MY mistake in S/T; T = what I owned; R needs latency/outage numbers + a lesson; overlaps Q1 (pool, secondaries) - keep the two stories distinct.
 - 2026-11-24: Q3 attempt 2 = 4/8 (S1 T1 A1 R1). Real mistake named (didn't escalate / accepted analysis untested) = right shape. Fixes: drop 'false logic' (blame); A needs 3 moves; NEVER say 'warned juniors not to skip me' - lesson = process (load test + owner review before data-path changes), not a warning to people.
+- 2026-11-25: Q4 attempt 1 = 3/8 (S1 T0 A1 R1). Told the YUNextGenAI cold-email agent story - as founder/CEO he HAS authority, so it doesn't answer 'without authority'. Moves were tooling steps, no persuasion. R had a number (3 clients), no lesson. Story banked as Q8 alternative.

@@ -1,6 +1,6 @@
 # NUMPY_STATUS.md — NumPy daily drills (SINGLE SOURCE OF TRUTH for NumPy)
 
-Last Updated: 2026-11-24 (Drill 7 done - rounding, sum/prod/min/max)
+Last Updated: 2026-11-25 (Drill 8 done - mean / var / std, ddof)
 Linked from: STATUS.md -> "NUMPY DAILY" line (this file lives at repo root)
 
 ## WHY
@@ -14,7 +14,7 @@ I switched to TypeScript because I wasn't comfortable. Goal: NumPy muscle memory
 - One new idea per drill. Started from zero on 2026-11-13.
 
 ## CURRENT POSITION
-Next drill: **Drill 8 — mean / var / std**
+Next drill: **Drill 9 — broadcasting (array + row, array * column)**
 
 ## LADDER (two goals: HackerRank NumPy track + AI-style NumPy)
 | # | Topic | Status |
@@ -26,7 +26,7 @@ Next drill: **Drill 8 — mean / var / std**
 | 5 | zeros / ones / eye / identity, dtype | DONE 2026-11-20 |
 | 6 | concatenate (axis), stacking | DONE 2026-11-23 |
 | 7 | element-wise math, floor / ceil / rint, sum / prod / min / max | DONE 2026-11-24 |
-| 8 | mean / var / std | |
+| 8 | mean / var / std | DONE 2026-11-25 |
 | 9 | broadcasting (array + row, array * column) | |
 | 10 | boolean masks (arr[arr > 3]) | |
 | 11 | dot / cross / inner / outer | |
@@ -65,6 +65,11 @@ Next drill: **Drill 8 — mean / var / std**
 - `np.floor` always down, `np.ceil` always up (-1.5 -> -2 / -1); whole array at once, like `arr.map(Math.floor)`.
 - `np.rint`: exact .5 goes to the EVEN neighbour (2.5 -> 2., -1.5 -> -2.) = banker's rounding; JS Math.round(2.5) = 3. Want 3? `np.floor(x + 0.5)`.
 - `np.sum(b, axis=0)` -> [4 6], `np.prod(b, axis=1)` -> [2 12], no axis = whole array. All 6 lines matched first run.
+
+### Drill 8 — 2026-11-25 — mean / var / std (HackerRank "Mean, Var, and Std")
+- var = average of (value - mean)^2, divided by the COUNT (my slip: divided by the mean, 3 -> 0.66; and `//` is floor division, use `/`). std = sqrt(var), back in original units.
+- No axis = all numbers flattened: [1,2,3,4] -> mean 2.5, var 1.25, std 1.118. Built it by hand: `np.sqrt(np.mean((arr - np.mean(arr)) ** 2))` = same number.
+- ddof: divide by n - ddof. ddof=1 = sample (5/3 -> 1.291). TRAP: np.std defaults ddof=0, pandas .std() defaults ddof=1. All 5 lines matched.
 
 ## KEY RULES TO REMEMBER
 - Always `import numpy as np`.
