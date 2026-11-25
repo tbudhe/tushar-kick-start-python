@@ -1185,3 +1185,12 @@ PART C2 two agent runs via asyncio.gather         -> wall clock  6.9s  (exactly 
 3. `day77_eval_gate.py`: judge returns "NO + quoted claim", score = startswith("YES"), num_repetitions=3 -> 15 rows, 12 judged, 1.00 PASS. ~12s/row = ~3 min and ~27 Claude calls per run -> trigger on main + manual only.
 4. `.github/workflows/eval-gate.yml`: checkout -> setup-python 3.13 -> pip install -> `ingest_corpus` (DB is gitignored, rebuild it) -> gate. Secrets in GitHub -> env; load_dotenv() is a no-op in CI. Path must be `.github/workflows/` or GitHub never runs it.
 5. CI's first finding: requirements.txt line 151 was `python-3.13.4` (runtime.txt content) -> "No matching distribution". Worked on my laptop because .venv was already built. Read the LAST error line first. Run 3 = green.
+
+---
+## Day 78 - Postgres checkpointer for the Project 3 agent (2026-11-25, ~60 min)
+**One-liner:** I swapped SqliteSaver for PostgresSaver and a brand-new process resumed my thread from Postgres - so any replica can continue any conversation.
+1. Why: SQLite is a file inside one process. On 3 pods, turn 2 can land on a pod that never saw turn 1, and a restart erases threads. Postgres is a shared server every pod connects to (express-session MemoryStore -> connect-pg-simple).
+2. Sentinel is a Redis failover feature. SQLite has no server, no port, no replication of its own.
+3. `agents/day78_project3_pg.py`: import `builder` unchanged; `psycopg.connect(DB_URL, autocommit=True, prepare_threshold=0, row_factory=dict_row)` -> `PostgresSaver(conn)` -> `setup()` (= CREATE TABLE IF NOT EXISTS) -> `builder.compile(checkpointer=...)`. DB_URL comes from env.
+4. Proof: run 1 "My ticker is YNXT." -> exit -> run 2 (new process) "What is my ticker?" -> "Your ticker is YNXT."
+5. `checkpoints` rows = one snapshot per graph step (like a commit log), not one per message - 8 rows is not 8 messages.

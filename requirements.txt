@@ -149,3 +149,7 @@ xxhash==3.8.1
 yarl==1.24.2
 zstandard==0.25.0
 python-multipart==0.0.32
+langgraph-checkpoint-postgres==3.2.1
+psycopg==3.3.9
+psycopg-binary==3.3.9
+psycopg-pool==3.3.3

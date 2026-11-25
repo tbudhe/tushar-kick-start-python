@@ -147,3 +147,8 @@ Updated at the end of every session. Next session opens with ONE line said cold.
 
 - **Eval gate in CI (Day 77):** "My eval gate runs in GitHub Actions on every push to main: it rebuilds the vector index from the repo, runs my golden questions three times each through an LLM judge, and exits 1 below 0.75 faithfulness, so the build goes red."
 - **Stability (Day 77):** "LLM output isn't repeatable, so the gate gets stability from sample size and repetitions, and the judge returns the unsupported claim with every NO so a red build is debuggable. It sits before docker build, so a regression never becomes a deployable image."
+
+## 16. Postgres checkpointer (Day 78)
+
+- **Agent memory in production (Day 78):** "My LangGraph agent keeps its conversation state in a Postgres checkpointer, not SQLite, so any replica can resume any thread and conversations survive pod restarts. SQLite is a file inside one process, so it's for local dev only."
+- **What a checkpoint is (Day 78):** "The checkpointer saves a snapshot of the state after every graph step, keyed by thread_id, like a commit log. If a pod dies mid-turn, another pod picks the thread up from the last step."
