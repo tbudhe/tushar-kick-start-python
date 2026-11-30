@@ -1194,3 +1194,12 @@ PART C2 two agent runs via asyncio.gather         -> wall clock  6.9s  (exactly 
 3. `agents/day78_project3_pg.py`: import `builder` unchanged; `psycopg.connect(DB_URL, autocommit=True, prepare_threshold=0, row_factory=dict_row)` -> `PostgresSaver(conn)` -> `setup()` (= CREATE TABLE IF NOT EXISTS) -> `builder.compile(checkpointer=...)`. DB_URL comes from env.
 4. Proof: run 1 "My ticker is YNXT." -> exit -> run 2 (new process) "What is my ticker?" -> "Your ticker is YNXT."
 5. `checkpoints` rows = one snapshot per graph step (like a commit log), not one per message - 8 rows is not 8 messages.
+
+---
+## Day 79 - Project 3 tools via MCP (2026-11-30, ~75 min)
+**One-liner:** My LangGraph agent no longer owns its tools - it asks an MCP server for them at startup and calls them by name, while the human approval gate stays in the agent.
+1. `agents/day79_campaign_server.py`: MCPServer("campaigns") with `get_price` and `publish_campaign` (`@server.tool()`; docstring = description). publish now appends to published.txt - proof the SERVER process did the write.
+2. Startup: `async with Client(SERVER)` -> `list_tools()` -> dicts `{name, description, input_schema}` -> `model.bind_tools(...)`. ChatAnthropic accepts these dicts directly - no `@tool` needed.
+3. The tools node changes ONE line: `TOOLS[name].invoke(args)` -> `await client.call_tool(name, args)`, result text = `result.content[0].text`. Nodes become async; run with `await graph.ainvoke(...)`.
+4. Nodes are built inside `build_graph(client, ...)` because `client` only exists inside `async with` - same as Express handlers created inside a function that receives the DB pool.
+5. HITL (Human-In-The-Loop) gate stays in the AGENT, before call_tool: the human is at the agent, and an unapproved write must never leave. Writes pause for approval; reads run free.

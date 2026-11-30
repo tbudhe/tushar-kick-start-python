@@ -12,4 +12,6 @@ print("by hand:    ", np.sqrt(np.mean((arr - np.mean(arr)) ** 2)))
 # 4-2.5 -> 0.5**2 -> 2.25
 # Sum is 5.00
 print("std (all):  ", np.std(arr))
-print("std sample: ", np.std(arr, ddof=1))
+# Sum is 5.00 
+print("std sample: ", np.std(arr, ddof=0))
+#  5%4

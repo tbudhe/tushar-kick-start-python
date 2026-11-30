@@ -152,3 +152,8 @@ Updated at the end of every session. Next session opens with ONE line said cold.
 
 - **Agent memory in production (Day 78):** "My LangGraph agent keeps its conversation state in a Postgres checkpointer, not SQLite, so any replica can resume any thread and conversations survive pod restarts. SQLite is a file inside one process, so it's for local dev only."
 - **What a checkpoint is (Day 78):** "The checkpointer saves a snapshot of the state after every graph step, keyed by thread_id, like a commit log. If a pod dies mid-turn, another pod picks the thread up from the last step."
+
+## 17. Tools via MCP (Day 79)
+
+- **Tools via MCP (Day 79):** "My LangGraph agent gets its tools from an MCP server at startup - tools/list gives the names and schemas, and the tools node calls tools/call by name. The agent ships no tool code, so the same server can serve any agent."
+- **Where the approval gate lives (Day 79):** "The human-in-the-loop gate stays in the agent, before the call leaves - irreversible writes like publish_campaign need approval, reads run free."
