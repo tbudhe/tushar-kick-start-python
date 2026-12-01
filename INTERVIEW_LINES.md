@@ -157,3 +157,9 @@ Updated at the end of every session. Next session opens with ONE line said cold.
 
 - **Tools via MCP (Day 79):** "My LangGraph agent gets its tools from an MCP server at startup - tools/list gives the names and schemas, and the tools node calls tools/call by name. The agent ships no tool code, so the same server can serve any agent."
 - **Where the approval gate lives (Day 79):** "The human-in-the-loop gate stays in the agent, before the call leaves - irreversible writes like publish_campaign need approval, reads run free."
+
+## 18. HITL over HTTP (Day 80)
+
+- **Approval over HTTP (Day 80):** "In production approval can't be a blocking input(). My tools node calls interrupt(), which checkpoints the state to Postgres and returns 'waiting for approval'. Later a separate request resumes the same thread_id with Command(resume=True) - from any pod."
+- **Resume gotcha (Day 80):** "On resume LangGraph re-runs the paused node from its first line, so nothing with a side effect may sit above interrupt() - otherwise it runs twice."
+

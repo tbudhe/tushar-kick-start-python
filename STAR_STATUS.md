@@ -1,6 +1,6 @@
 # STAR_STATUS.md — Behavioral (STAR) daily practice (SINGLE SOURCE OF TRUTH for STAR)
 
-Last Updated: 2026-11-25 (Q4 attempt 1 = 3/8 - founder story = HAS authority, wrong question; retry after break)
+Last Updated: 2026-12-01 (Q4 attempt 3 = 4/8 - first real people moves (demo to CPC/CPF, shared Splunk dashboard + SLA, support team); banked with brackets)
 Linked from: STATUS.md -> "STAR DAILY" line (this file lives at repo root)
 
 ## WHY
@@ -20,7 +20,7 @@ answering before thinking, too much "we", no number in the Result.
 - R (~20s): a number + one line of what I learned.
 
 ## CURRENT POSITION
-Next: **Q4 — led without formal authority (attempt 2)** - pick a story where the people did NOT report to me (other team / peer / principal / my manager). Candidate: getting other teams to adopt % rollouts after Q2's approval.
+Next: **Q5 — delivered under a tight deadline (attempt 1)**. Q4 banked at 4/8 - fill its <brackets> (CPC/CPF objection, real rollout steps + days, outcome number) before the 2nd pass.
 
 ## LADDER (10 questions)
 | # | Question | Likely story | Score | Status |
@@ -28,7 +28,7 @@ Next: **Q4 — led without formal authority (attempt 2)** - pick a story where t
 | 1 | Hard production performance problem | Oracle -> MongoDB cart, primary CPU 85% (checkout p99 = backup) | 3/8 -> 5/8 | banked; retry cold in 2nd pass |
 | 2 | Disagreed with a senior engineer/manager | Scan & Go fuel: % traffic split via Lua on Torbit gateway | 3/8 | banked; fill 2 numbers, retry cold in 2nd pass |
 | 3 | A failure or mistake | Scan & Go FUEL module: cache logic moved to DB -> DB outage | 3/8 -> 4/8 | banked; fill 2 numbers, retry cold in 2nd pass |
-| 4 | Led without formal authority | TBD (attempt 1 used YUNextGenAI founder story - mismatch) | 3/8 | in progress |
+| 4 | Led without formal authority | Scan & Go: getting downstream teams CPC + CPF to support old+new contract during % rollout | 3/8 -> 3/8 -> 4/8 | banked; fill brackets, retry cold in 2nd pass |
 | 5 | Delivered under a tight deadline | | | |
 | 6 | Ambiguous requirements | Autodesk marketing copilot | | |
 | 7 | Influenced a technical decision across teams | | | |
@@ -59,6 +59,13 @@ Second, I brought the numbers - DB load and latency before and after the change 
 Third, I restored the cache layer - writes to the DB and the cache, 24-hour TTL - and it was approved.
 Result: latency back to <number>, no repeat outage. What I learned: as the owner, silence is approval. I put in a rule that any change to fuel's data path needs a load test and the module lead's review before it ships - and now I escalate with data the moment I have doubts."
 
+### Q4 — Led without authority: CPC + CPF on old+new contracts (~90s, <...> = his real facts)
+"At Walmart I owned the presentation layer for Scan & Go fuel - customers paying at the pump. A new feature changed the business logic, and two downstream services, CPC and CPF, were shipping new versions at the same time. Neither team reported to me, but my rollout only worked if both of them supported the old and the new contract in parallel. I owned getting them there - zero downtime, and able to roll back instantly.
+Their concern was <their real objection - e.g. running two versions doubles their support load>.
+First, I built a working demo in one day and walked both teams through it, so they saw the real behaviour instead of a slide - each user pinned to one version for 24 hours, so their services never saw a session switch mid-payment.
+Second, I gave them control: a shared Splunk dashboard with their own error rates per version, and an agreed SLA - if errors crossed <threshold>, we stopped the rollout.
+Third, I brought in the support team before go-live so the escalation path was clear to everyone.
+Result: we went 1, 2, 4, 8, 16 percent up to 100 in <N days> with <zero incidents / zero rollbacks>. What I learned: people who don't report to you agree when the change lowers their risk and they can see the data themselves."
 
 ## LOG
 - 2026-11-18: track created; Q1 asked.
@@ -68,3 +75,5 @@ Result: latency back to <number>, no repeat outage. What I learned: as the owner
 - 2026-11-24: Q3 attempt 1 = 3/8 (S1 T0 A1 R1). Story told was someone ELSE's decision failing (principal moved cache logic to DB) - for a mistake question that sounds like blame. Fixes: name MY mistake in S/T; T = what I owned; R needs latency/outage numbers + a lesson; overlaps Q1 (pool, secondaries) - keep the two stories distinct.
 - 2026-11-24: Q3 attempt 2 = 4/8 (S1 T1 A1 R1). Real mistake named (didn't escalate / accepted analysis untested) = right shape. Fixes: drop 'false logic' (blame); A needs 3 moves; NEVER say 'warned juniors not to skip me' - lesson = process (load test + owner review before data-path changes), not a warning to people.
 - 2026-11-25: Q4 attempt 1 = 3/8 (S1 T0 A1 R1). Told the YUNextGenAI cold-email agent story - as founder/CEO he HAS authority, so it doesn't answer 'without authority'. Moves were tooling steps, no persuasion. R had a number (3 clients), no lesson. Story banked as Q8 alternative.
+- 2026-11-30: Q4 attempt 2 = 3/8 (S1 T0 A1 R1). Right hook: downstream teams CPC + CPF (service contract, backward compatibility) did NOT report to him. But A was the Q2 Lua/cookie/24h tooling again - no persuasion moves. T was a decision ('I chose'), not what he owned. R strong number (10/20/40/80/100% in 1 week), said 'we', no lesson. Homework: fill 3 A brackets - how he got CPC/CPF to agree; if they agreed with no convincing, pick another story.
+- 2026-12-01: Q4 attempt 3 = 4/8 (S1 T1 A1 R1). First real PEOPLE moves: demo to CPC + CPF, shared Splunk dashboard + SLA, briefed support team. Fixes: S needs stakes (fuel payments); T = the outcome he owned across teams (zero downtime + rollback), not 'I came up with a design'; A move 1 was tooling (Lua 8h) - lead with persuasion; name their objection; R steps changed from 10/20/40/80 (11-30) to 1/2/4/8/16 - pick the REAL one, add time + outcome + lesson. '0.01% failure' unclear - say what it means.

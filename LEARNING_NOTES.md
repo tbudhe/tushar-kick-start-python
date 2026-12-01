@@ -1203,3 +1203,13 @@ PART C2 two agent runs via asyncio.gather         -> wall clock  6.9s  (exactly 
 3. The tools node changes ONE line: `TOOLS[name].invoke(args)` -> `await client.call_tool(name, args)`, result text = `result.content[0].text`. Nodes become async; run with `await graph.ainvoke(...)`.
 4. Nodes are built inside `build_graph(client, ...)` because `client` only exists inside `async with` - same as Express handlers created inside a function that receives the DB pool.
 5. HITL (Human-In-The-Loop) gate stays in the AGENT, before call_tool: the human is at the agent, and an unapproved write must never leave. Writes pause for approval; reads run free.
+
+---
+## Day 80 - HITL over HTTP, steps 1-2 (2026-12-01, ~2 sessions)
+**One-liner:** `interrupt()` saves the agent's state to Postgres and stops; `Command(resume=True)` on the same thread_id - from a brand-new process - loads it and continues, so approval no longer needs a terminal.
+1. `input("Approve?")` blocks one process - a web approver clicks minutes later in a NEW request. Shape: save, then stop -> load by thread_id, continue (Walmart register price override: suspend / transaction number / manager's key).
+2. `agents/day80_hitl_http.py start`: tools node calls `interrupt({"tool": name, "args": args})` -> `ainvoke` returns with `result["__interrupt__"]` = [Interrupt(value=..., id=...)]; published.txt unchanged.
+3. `... resume`: `await graph.ainvoke(Command(resume=True), config)` -> the value becomes interrupt()'s return -> approved = True -> call_tool -> PUBLISHED -> Claude's text. Agent node did NOT re-run (finished before the pause).
+4. GOTCHA: on resume the paused node restarts from its FIRST line ('pausing for approval' printed twice). Never put a side effect above interrupt() - it would run twice.
+5. Full flow 0-11: tools/list at startup -> human msg -> Claude returns a tool_call (a request, not a call) -> interrupt + Postgres -> approve -> agent does tools/call -> result back to Claude -> text answer -> END.
+

@@ -1,6 +1,6 @@
 # NUMPY_STATUS.md — NumPy daily drills (SINGLE SOURCE OF TRUTH for NumPy)
 
-Last Updated: 2026-11-25 (Drill 8 done - mean / var / std, ddof)
+Last Updated: 2026-12-01 (Drill 10 done - boolean masks)
 Linked from: STATUS.md -> "NUMPY DAILY" line (this file lives at repo root)
 
 ## WHY
@@ -14,7 +14,7 @@ I switched to TypeScript because I wasn't comfortable. Goal: NumPy muscle memory
 - One new idea per drill. Started from zero on 2026-11-13.
 
 ## CURRENT POSITION
-Next drill: **Drill 9 — broadcasting (array + row, array * column)**
+Next drill: **Drill 11 — dot / cross / inner / outer**
 
 ## LADDER (two goals: HackerRank NumPy track + AI-style NumPy)
 | # | Topic | Status |
@@ -27,8 +27,8 @@ Next drill: **Drill 9 — broadcasting (array + row, array * column)**
 | 6 | concatenate (axis), stacking | DONE 2026-11-23 |
 | 7 | element-wise math, floor / ceil / rint, sum / prod / min / max | DONE 2026-11-24 |
 | 8 | mean / var / std | DONE 2026-11-25 |
-| 9 | broadcasting (array + row, array * column) | |
-| 10 | boolean masks (arr[arr > 3]) | |
+| 9 | broadcasting (array + row, array * column) | DONE 2026-11-30 |
+| 10 | boolean masks (arr[arr > 3]) | DONE 2026-12-01 |
 | 11 | dot / cross / inner / outer | |
 | 12 | dot product -> cosine similarity | |
 | 13 | argsort -> top-k indices | |
@@ -70,6 +70,16 @@ Next drill: **Drill 9 — broadcasting (array + row, array * column)**
 - var = average of (value - mean)^2, divided by the COUNT (my slip: divided by the mean, 3 -> 0.66; and `//` is floor division, use `/`). std = sqrt(var), back in original units.
 - No axis = all numbers flattened: [1,2,3,4] -> mean 2.5, var 1.25, std 1.118. Built it by hand: `np.sqrt(np.mean((arr - np.mean(arr)) ** 2))` = same number.
 - ddof: divide by n - ddof. ddof=1 = sample (5/3 -> 1.291). TRAP: np.std defaults ddof=0, pandas .std() defaults ddof=1. All 5 lines matched.
+
+### Drill 9 — 2026-11-30 — broadcasting
+- Different shapes, no loop: the smaller array is stretched to fit. `arr (2,3) + row (3,)` adds row to EVERY row -> [[11 22 33] [14 25 36]].
+- `arr (2,3) * col (2,1)` stretches the column ACROSS -> row 0 x1, row 1 x10. JS: `rows.map(r => r.map((v, i) => v + row[i]))` in one symbol.
+- File typed by him; printout not pasted in chat. Rule to quiz: shapes compared from the RIGHT; each dim must match or be 1.
+
+### Drill 10 — 2026-12-01 — boolean masks
+- `mask = arr > 3` -> [F F T T F T]; `arr[mask]` READS -> new array [4 7 5] (JS `arr.filter(v => v > 3)`). `mask.sum()` = count (True=1).
+- `arr[arr > 3] = 3` on the LEFT side WRITES into arr = cap at 3 -> [1 3 3 3 2 3] (JS for-loop with `if (arr[i] > 3) arr[i] = 3`). Needed a position-by-position table to land.
+- Combine with `&` and wrap EACH condition in () - `(arr > 1) & (arr < 3)` -> [2]; without () -> ValueError (& binds before >). All lines matched first run.
 
 ## KEY RULES TO REMEMBER
 - Always `import numpy as np`.
