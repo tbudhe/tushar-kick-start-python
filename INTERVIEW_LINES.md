@@ -161,5 +161,8 @@ Updated at the end of every session. Next session opens with ONE line said cold.
 ## 18. HITL over HTTP (Day 80)
 
 - **Approval over HTTP (Day 80):** "In production approval can't be a blocking input(). My tools node calls interrupt(), which checkpoints the state to Postgres and returns 'waiting for approval'. Later a separate request resumes the same thread_id with Command(resume=True) - from any pod."
+- **Approval endpoints (Day 81):** "Two endpoints: /chat runs until interrupt() and returns 'waiting for approval'; /approve resumes the same thread_id with Command(resume=true or false)."
+- **Paused thread guard (Day 81):** "/chat first reads the checkpoint with aget_state - if the thread is paused it returns 409, because a new message after an unanswered tool call corrupts the thread."
+- **Stateless model (Day 81):** "The model remembers nothing - every call resends the whole thread; the checkpointer is where history lives, which is why cost grows per turn."
 - **Resume gotcha (Day 80):** "On resume LangGraph re-runs the paused node from its first line, so nothing with a side effect may sit above interrupt() - otherwise it runs twice."
 

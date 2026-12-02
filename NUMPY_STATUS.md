@@ -1,6 +1,6 @@
 # NUMPY_STATUS.md — NumPy daily drills (SINGLE SOURCE OF TRUTH for NumPy)
 
-Last Updated: 2026-12-01 (Drill 10 done - boolean masks)
+Last Updated: 2026-12-02 (Drill 11 done - dot/inner/outer/cross)
 Linked from: STATUS.md -> "NUMPY DAILY" line (this file lives at repo root)
 
 ## WHY
@@ -14,7 +14,7 @@ I switched to TypeScript because I wasn't comfortable. Goal: NumPy muscle memory
 - One new idea per drill. Started from zero on 2026-11-13.
 
 ## CURRENT POSITION
-Next drill: **Drill 11 — dot / cross / inner / outer**
+Next drill: **Drill 12 — dot product -> cosine similarity**
 
 ## LADDER (two goals: HackerRank NumPy track + AI-style NumPy)
 | # | Topic | Status |
@@ -29,7 +29,7 @@ Next drill: **Drill 11 — dot / cross / inner / outer**
 | 8 | mean / var / std | DONE 2026-11-25 |
 | 9 | broadcasting (array + row, array * column) | DONE 2026-11-30 |
 | 10 | boolean masks (arr[arr > 3]) | DONE 2026-12-01 |
-| 11 | dot / cross / inner / outer | |
+| 11 | dot / cross / inner / outer | DONE 2026-12-02 |
 | 12 | dot product -> cosine similarity | |
 | 13 | argsort -> top-k indices | |
 | 14 | softmax, normalize (L2 / min-max) | |
@@ -85,3 +85,8 @@ Next drill: **Drill 11 — dot / cross / inner / outer**
 - Always `import numpy as np`.
 - First move on any NumPy interview problem: check `.shape`.
 - `axis` = the direction that gets COLLAPSED (axis=0 squashes rows -> one value per column).
+
+### Drill 11 — 2026-12-02 — dot / inner / outer / cross
+- `np.dot(a, b)` = multiply pairs then add -> ONE number (32); JS `a.reduce((s,x,i)=>s+x*b[i],0)`. `np.inner` = same for 1-D. On matrices `np.dot(A,B)` = matrix multiply (= A @ B) -> [[19 22] [43 50]].
+- `np.outer(a, b)` = multiplication table, a down the side, b across the top -> 3x3 grid; JS `a.map(x => b.map(y => x*y))`. Didn't land until shown as a labelled table.
+- `np.cross` = 3-D vector at right angles (CAD surface normals) -> [-3 6 -3]; HackerRank only, don't memorise the formula.

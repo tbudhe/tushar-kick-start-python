@@ -1,6 +1,6 @@
 # STAR_STATUS.md — Behavioral (STAR) daily practice (SINGLE SOURCE OF TRUTH for STAR)
 
-Last Updated: 2026-12-01 (Q4 attempt 3 = 4/8 - first real people moves (demo to CPC/CPF, shared Splunk dashboard + SLA, support team); banked with brackets)
+Last Updated: 2026-12-02 (Q5 attempt 1 = 4/8 - PCI launch story banked with brackets)
 Linked from: STATUS.md -> "STAR DAILY" line (this file lives at repo root)
 
 ## WHY
@@ -20,7 +20,7 @@ answering before thinking, too much "we", no number in the Result.
 - R (~20s): a number + one line of what I learned.
 
 ## CURRENT POSITION
-Next: **Q5 — delivered under a tight deadline (attempt 1)**. Q4 banked at 4/8 - fill its <brackets> (CPC/CPF objection, real rollout steps + days, outcome number) before the 2nd pass.
+Next: **Q6 — ambiguous requirements (attempt 1)**. Q5 banked at 4/8 - fill its <brackets> before the 2nd pass. Q4 banked at 4/8 - fill its <brackets> (CPC/CPF objection, real rollout steps + days, outcome number) before the 2nd pass.
 
 ## LADDER (10 questions)
 | # | Question | Likely story | Score | Status |
@@ -29,7 +29,7 @@ Next: **Q5 — delivered under a tight deadline (attempt 1)**. Q4 banked at 4/8 
 | 2 | Disagreed with a senior engineer/manager | Scan & Go fuel: % traffic split via Lua on Torbit gateway | 3/8 | banked; fill 2 numbers, retry cold in 2nd pass |
 | 3 | A failure or mistake | Scan & Go FUEL module: cache logic moved to DB -> DB outage | 3/8 -> 4/8 | banked; fill 2 numbers, retry cold in 2nd pass |
 | 4 | Led without formal authority | Scan & Go: getting downstream teams CPC + CPF to support old+new contract during % rollout | 3/8 -> 3/8 -> 4/8 | banked; fill brackets, retry cold in 2nd pass |
-| 5 | Delivered under a tight deadline | | | |
+| 5 | Delivered under a tight deadline | Scan & Go launch blocked by PCI 1 week out -> 1-club launch | 4/8 | banked; fill brackets, retry cold in 2nd pass |
 | 6 | Ambiguous requirements | Autodesk marketing copilot | | |
 | 7 | Influenced a technical decision across teams | | | |
 | 8 | Learned a new technology quickly | GenAI/agents at Autodesk; ALT: YUNextGenAI cold-email agent (LinkedIn leads -> lead-gen 250/day -> validate vs golden dataset -> graph dataset -> 3 domains + custom templates -> 3 clients onboarded) | | |
@@ -67,6 +67,13 @@ Second, I gave them control: a shared Splunk dashboard with their own error rate
 Third, I brought in the support team before go-live so the escalation path was clear to everyone.
 Result: we went 1, 2, 4, 8, 16 percent up to 100 in <N days> with <zero incidents / zero rollbacks>. What I learned: people who don't report to you agree when the change lowers their risk and they can see the data themselves."
 
+### Q5 — Tight deadline: PCI blocker one week before launch (~90s, <...> = his real facts)
+"At Walmart I was on Scan & Go, one week from a launch tied to <the Walmart+ announcement / launch date>, when our security team blocked us on PCI compliance: card data needed stronger encryption between the app and our services. I owned closing that gap without missing the launch.
+First, I designed the fix and showed security exactly what was done: the app encrypts card data with our server's public key, and only our service holds the private key to decrypt it. The remaining piece was <service-registry auth>.
+Second, instead of asking for an exception for everyone, I proposed a limited launch: one club, our in-house club in Bentonville, with <compensating controls>. I demoed it to the VP, SVP, senior director and the store manager, and security signed off on that scope with a fix date.
+Third, I delivered the full fix in <N days>, and security approved it.
+Result: we launched on time in one club and expanded to three more within a week, with <zero security incidents>. What I learned: when a deadline and a hard rule collide, don't fight the rule. Shrink the scope until it's safe, and agree the fix date with the people who own the rule."
+
 ## LOG
 - 2026-11-18: track created; Q1 asked.
 - 2026-11-18: Q1 attempt 1 = 3/8 (S1 T0 A1 R1). Told the Azure outage/failover story; it fits an INCIDENT question better than a PERFORMANCE one. Banked as the story for 'production incident'. Fixes: T must say what I owned; use 'automated region failover', not 'canary'; R needs a number; drop 'trademark'.
@@ -77,3 +84,4 @@ Result: we went 1, 2, 4, 8, 16 percent up to 100 in <N days> with <zero incident
 - 2026-11-25: Q4 attempt 1 = 3/8 (S1 T0 A1 R1). Told the YUNextGenAI cold-email agent story - as founder/CEO he HAS authority, so it doesn't answer 'without authority'. Moves were tooling steps, no persuasion. R had a number (3 clients), no lesson. Story banked as Q8 alternative.
 - 2026-11-30: Q4 attempt 2 = 3/8 (S1 T0 A1 R1). Right hook: downstream teams CPC + CPF (service contract, backward compatibility) did NOT report to him. But A was the Q2 Lua/cookie/24h tooling again - no persuasion moves. T was a decision ('I chose'), not what he owned. R strong number (10/20/40/80/100% in 1 week), said 'we', no lesson. Homework: fill 3 A brackets - how he got CPC/CPF to agree; if they agreed with no convincing, pick another story.
 - 2026-12-01: Q4 attempt 3 = 4/8 (S1 T1 A1 R1). First real PEOPLE moves: demo to CPC + CPF, shared Splunk dashboard + SLA, briefed support team. Fixes: S needs stakes (fuel payments); T = the outcome he owned across teams (zero downtime + rollback), not 'I came up with a design'; A move 1 was tooling (Lua 8h) - lead with persuasion; name their objection; R steps changed from 10/20/40/80 (11-30) to 1/2/4/8/16 - pick the REAL one, add time + outcome + lesson. '0.01% failure' unclear - say what it means.
+- 2026-12-02: Q5 attempt 1 = 4/8 (S1 T1 A1 R1). Strong shape (deadline + blocker + limited launch). Fixes: stake (Walmart+) belongs in S; T = one line of what I owned; KEY DIRECTION WAS BACKWARDS (encrypt with server PUBLIC key, decrypt with PRIVATE); don't say 'exposing the key' or 'leadership voted then I convinced security' - say security signed off on a limited scope with a fix date; R needs a lesson, fewer 'we'.

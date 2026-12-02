@@ -1213,3 +1213,11 @@ PART C2 two agent runs via asyncio.gather         -> wall clock  6.9s  (exactly 
 4. GOTCHA: on resume the paused node restarts from its FIRST line ('pausing for approval' printed twice). Never put a side effect above interrupt() - it would run twice.
 5. Full flow 0-11: tools/list at startup -> human msg -> Claude returns a tool_call (a request, not a call) -> interrupt + Postgres -> approve -> agent does tools/call -> result back to Claude -> text answer -> END.
 
+---
+## Day 81 - HITL over HTTP, steps 3-4 (2026-12-02, ~95 min)
+**One-liner:** /chat runs until interrupt() and returns 'waiting for approval'; /approve resumes the same thread_id with Command(resume=true|false); /chat/v2 returns 409 if the thread is paused.
+1. FastAPI lifespan = Express startup before app.listen: open MCP client + Postgres checkpointer ONCE, build the graph, put it on app.state.
+2. interrupt() is the pause, not the 'no'. Y/N come later as Command(resume=True/False) - interrupt() returns that value.
+3. Claude is stateless: the agent node sends [SYSTEM] + the whole thread from Postgres on every call (proved with a print: 6 messages).
+4. A new message on a paused thread poisons it (tool_use with no tool_result -> Anthropic 400). Guard: `aget_state(config).interrupts` -> 409.
+5. Version an API when the contract changes; a fix that stops data corruption goes into the current endpoint.
