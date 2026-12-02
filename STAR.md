@@ -1,0 +1,5 @@
+##### Tell me about a time you delivered something important under a tight deadline.
+S: When I was at Walmart I was working on Scan & Go we decide to launch Scan & Go but on last week before suddenly we got stuck with PCI Compliance from security team. CEO want to announce Walmart +
+T: I took the ownership for make it secure, By exposing encrypting key to client and server we were able to make the encryption happen. So Security Team was NO, because of partial fix.
+A: I show demo to leadership, VP, SVP, Senior Director , Walmart Store Manager for (Bentonville,AK) and requested to launch in 1 club to make sure all teh components are working fine. I got approval on call using zoom pool votes. I show this to Security team and convince them I will just launch in 1 club before I fix it completely 
+R: We were able to launch in Bentonville,AK - Walmart in house club / Coporate office. After actual fix to service registry auth ( Public Key(Encrypt Card info ), Private Key(Decrypt Card Inf0)). support team found no alerts or alarming activity Wre able to a lunch in 3 more clubs in a week.  
