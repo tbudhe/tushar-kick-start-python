@@ -1,6 +1,6 @@
 # STAR_STATUS.md — Behavioral (STAR) daily practice (SINGLE SOURCE OF TRUTH for STAR)
 
-Last Updated: 2026-12-02 (Q5 attempt 1 = 4/8 - PCI launch story banked with brackets)
+Last Updated: 2026-12-07 (Q6 attempt 1 = 3/8 - Autodesk MSSP copilot banked with brackets)
 Linked from: STATUS.md -> "STAR DAILY" line (this file lives at repo root)
 
 ## WHY
@@ -20,7 +20,7 @@ answering before thinking, too much "we", no number in the Result.
 - R (~20s): a number + one line of what I learned.
 
 ## CURRENT POSITION
-Next: **Q6 — ambiguous requirements (attempt 1)**. Q5 banked at 4/8 - fill its <brackets> before the 2nd pass. Q4 banked at 4/8 - fill its <brackets> (CPC/CPF objection, real rollout steps + days, outcome number) before the 2nd pass.
+Next: **Q7 — influenced a technical decision across teams (attempt 1)**. Q6 banked at 3/8 - fill its <brackets> (hours per change, N examples, the hidden requirement, days to start, outcome number) before the 2nd pass. Q5 banked at 4/8 - fill its <brackets> before the 2nd pass. Q4 banked at 4/8 - fill its <brackets> (CPC/CPF objection, real rollout steps + days, outcome number) before the 2nd pass.
 
 ## LADDER (10 questions)
 | # | Question | Likely story | Score | Status |
@@ -30,7 +30,7 @@ Next: **Q6 — ambiguous requirements (attempt 1)**. Q5 banked at 4/8 - fill its
 | 3 | A failure or mistake | Scan & Go FUEL module: cache logic moved to DB -> DB outage | 3/8 -> 4/8 | banked; fill 2 numbers, retry cold in 2nd pass |
 | 4 | Led without formal authority | Scan & Go: getting downstream teams CPC + CPF to support old+new contract during % rollout | 3/8 -> 3/8 -> 4/8 | banked; fill brackets, retry cold in 2nd pass |
 | 5 | Delivered under a tight deadline | Scan & Go launch blocked by PCI 1 week out -> 1-club launch | 4/8 | banked; fill brackets, retry cold in 2nd pass |
-| 6 | Ambiguous requirements | Autodesk marketing copilot | | |
+| 6 | Ambiguous requirements | Autodesk MSSP marketing copilot (Contentful agent) | 3/8 | banked; fill brackets, retry cold in 2nd pass |
 | 7 | Influenced a technical decision across teams | | | |
 | 8 | Learned a new technology quickly | GenAI/agents at Autodesk; ALT: YUNextGenAI cold-email agent (LinkedIn leads -> lead-gen 250/day -> validate vs golden dataset -> graph dataset -> 3 domains + custom templates -> 3 clients onboarded) | | |
 | 9 | Difficult stakeholder | | | |
@@ -74,6 +74,13 @@ Second, instead of asking for an exception for everyone, I proposed a limited la
 Third, I delivered the full fix in <N days>, and security approved it.
 Result: we launched on time in one club and expanded to three more within a week, with <zero security incidents>. What I learned: when a deadline and a hard rule collide, don't fight the rule. Shrink the scope until it's safe, and agree the fix date with the people who own the rule."
 
+### Q6 — Ambiguous requirements: Autodesk MSSP copilot (~90s, <...> = his real facts; move 3 only if true)
+"When I joined Autodesk, I got the MSSP project: an AI copilot for the marketing team. Every time marketing wanted a content change or an A/B test variant, a developer had to edit Contentful by hand, which took <hours per change>. The ask was 'an agent that applies templates to Contentful', but even after the demo nobody had defined what a correct template looked like. I owned turning that into something we could build.
+First, I set up one session with the product owner, the PM and the other engineers, and asked for concrete examples: <N> real changes marketing had requested, and what 'correct' looked like for each.
+Second, I split the work into clear and unclear stories. The clear ones got points and went into the sprint; every unclear one got an owner and a question in a Slack channel, so nothing waited for the next meeting.
+Third, I built the agent end to end on one template and demoed it, so the PM reacted to working output instead of a description - that surfaced <a requirement nobody had mentioned>.
+Result: we started building in <N days> instead of waiting for a full spec, and <outcome: change time from N hours to N minutes / X templates live>. What I learned: with vague requirements I don't wait for a perfect spec - I get real examples, ship the clear part, and use a working demo to surface the rest."
+
 ## LOG
 - 2026-11-18: track created; Q1 asked.
 - 2026-11-18: Q1 attempt 1 = 3/8 (S1 T0 A1 R1). Told the Azure outage/failover story; it fits an INCIDENT question better than a PERFORMANCE one. Banked as the story for 'production incident'. Fixes: T must say what I owned; use 'automated region failover', not 'canary'; R needs a number; drop 'trademark'.
@@ -85,3 +92,4 @@ Result: we launched on time in one club and expanded to three more within a week
 - 2026-11-30: Q4 attempt 2 = 3/8 (S1 T0 A1 R1). Right hook: downstream teams CPC + CPF (service contract, backward compatibility) did NOT report to him. But A was the Q2 Lua/cookie/24h tooling again - no persuasion moves. T was a decision ('I chose'), not what he owned. R strong number (10/20/40/80/100% in 1 week), said 'we', no lesson. Homework: fill 3 A brackets - how he got CPC/CPF to agree; if they agreed with no convincing, pick another story.
 - 2026-12-01: Q4 attempt 3 = 4/8 (S1 T1 A1 R1). First real PEOPLE moves: demo to CPC + CPF, shared Splunk dashboard + SLA, briefed support team. Fixes: S needs stakes (fuel payments); T = the outcome he owned across teams (zero downtime + rollback), not 'I came up with a design'; A move 1 was tooling (Lua 8h) - lead with persuasion; name their objection; R steps changed from 10/20/40/80 (11-30) to 1/2/4/8/16 - pick the REAL one, add time + outcome + lesson. '0.01% failure' unclear - say what it means.
 - 2026-12-02: Q5 attempt 1 = 4/8 (S1 T1 A1 R1). Strong shape (deadline + blocker + limited launch). Fixes: stake (Walmart+) belongs in S; T = one line of what I owned; KEY DIRECTION WAS BACKWARDS (encrypt with server PUBLIC key, decrypt with PRIVATE); don't say 'exposing the key' or 'leadership voted then I convinced security' - say security signed off on a limited scope with a fix date; R needs a lesson, fewer 'we'.
+- 2026-12-07: Q6 attempt 1 = 3/8 (S1 T1 A1 R0). Real moves (PO/PM meeting, clear vs unclear stories, Slack channel) but process, not ambiguity-reduction. Fixes: first sentence must make sense without knowing Contentful + stakes (hours of manual dev edits); T = what I owned; add a move that reduces ambiguity (real examples / definition of correct / working demo); R needs an outcome + number, 'started work' is not a result.

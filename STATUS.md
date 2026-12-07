@@ -1,6 +1,6 @@
 STATUS.md — Tushar's AI Learning (SINGLE SOURCE OF TRUTH)
 
-Last Updated: 2026-12-02 (Day 81 - HITL over HTTP DONE: /chat + /approve + 409 guard; plan switched to job search first for 2 weeks)
+Last Updated: 2026-12-07 (Day 82 - NumPy Drill 12 cosine + STAR Q6 3/8; resume rewrite already done; Dockerfile skipped)
 
 RULE FOR CLAUDE: "CURRENT STATUS" here overrides ALL other documents. If any doc conflicts, this file wins.
 
@@ -31,6 +31,13 @@ Sep 2026: Phase 2 complete (tool use, LangChain/LlamaIndex, Project 2 hardened) 
 
 CURRENT STATUS
 DECISIONS 11-27: (a) DSA interview language = PYTHON, never switch mid-interview. (b) DSA practice with NO AI/autocomplete, timer on; on a failing test, trace one input by hand before changing logic. (c) HM/behavioral: headline that repeats the question + end with check-back "Does that answer what you were looking for?". (d) After AI course: DSA + system design (AI + distributed) + STAR; he will update project instructions.
+Day: 82 COMPLETE (2026-12-07, 10:46-11:31) | Week: PHASE 3, week 2 | Next session = Day 83.
+Day 82: RESUME REWRITE was already DONE (he confirmed; not logged before). Project 4 Dockerfile started, then SKIPPED (his call: "fine with my docker skills") - .dockerignore + Dockerfile blocks given in chat, NOT on disk (.venv 1.8G + .git 878M = 2.8G build context without .dockerignore). Pivoted to NumPy + STAR.
+NumPy Drill 12 (cosine) DONE - output matched. He didn't know why cosine exists -> SHOPPING-BASKET analogy landed (same mix, bigger basket = 1.0; direction = meaning, length divided out). Slips: typed Claude's plain-Python 'shape' block as drill code (Claude's fault - NEW RULE: label shape blocks '# reference only - don't type'); comma-chained assignments on one line = SyntaxError; replacing line 1 deleted `docs = [...]`.
+STAR Q6 attempt 1 = 3/8 (Autodesk MSSP copilot, ambiguous requirements) - banked with brackets in STAR_STATUS.md.
+Quiz Day 82: 1.5/3 - Q1 gave the Day 80 'Approval over HTTP' line instead of 'Paused thread guard'; Q2 right; Q3 gave the resume gotcha (real: 2nd /chat while paused -> HumanMessage after an unanswered tool_use -> Anthropic 400).
+DAY 83 OPENING (max 3 single-part Qs): (1) say the 'Paused thread guard' line cold (missed twice); (2) why does cosine ignore basket size? (divides by both lengths -> direction only); (3) np.linalg.norm([1, 2, 3]) = ? (sqrt 14 = 3.742). Next: NumPy Drill 13 (argsort -> top-k); STAR Q6 fill brackets or Q7. Job search first continues (~till 12-16). Project 4 Dockerfile optional. STILL OWED: Day 77 exercise.
+--- history below ---
 Day: 81 COMPLETE (2026-12-02, 09:05-10:42) | Week: PHASE 3, week 2 | Next session = Day 82 = RESUME REWRITE (job search first).
 Day 81: HITL OVER HTTP DONE (steps 3-4). NEW `agents/day81_hitl_api.py`: FastAPI lifespan opens MCP Client + AsyncPostgresSaver ONCE, graph on app.state; POST /chat (returns waiting_for_approval when '__interrupt__' in result, else done); POST /chat/v2 = same + 409 guard (`aget_state(config).interrupts` non-empty -> HTTPException 409); POST /approve -> Command(resume=approved). Run: `uvicorn agents.day81_hitl_api:app` (docker start agent-pg first). Proven: api-2 approve -> published.txt 3->4; api-3 = 200 waiting -> 409 on chat while paused -> approve false -> DENIED, count stays 4 (closes Day 80 deny exercise).
 FINDING (his debug): agent node sends [SYSTEM] + the WHOLE thread every call (Claude is stateless). api-1 POISONED: a 2nd /chat while paused appended a HumanMessage after an unanswered tool_use -> Anthropic 400 'tool_use without tool_result' on every resume. Fix = 409 guard. Slips: whole file replaced by step-1 block; edits unsaved; server not restarted (uvicorn loads code once). Claude miscounted published.txt with tail -2.

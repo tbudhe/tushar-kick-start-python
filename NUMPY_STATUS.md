@@ -1,6 +1,6 @@
 # NUMPY_STATUS.md — NumPy daily drills (SINGLE SOURCE OF TRUTH for NumPy)
 
-Last Updated: 2026-12-02 (Drill 11 done - dot/inner/outer/cross)
+Last Updated: 2026-12-07 (Drill 12 done - cosine similarity)
 Linked from: STATUS.md -> "NUMPY DAILY" line (this file lives at repo root)
 
 ## WHY
@@ -14,7 +14,7 @@ I switched to TypeScript because I wasn't comfortable. Goal: NumPy muscle memory
 - One new idea per drill. Started from zero on 2026-11-13.
 
 ## CURRENT POSITION
-Next drill: **Drill 12 — dot product -> cosine similarity**
+Next drill: **Drill 13 — argsort -> top-k indices**
 
 ## LADDER (two goals: HackerRank NumPy track + AI-style NumPy)
 | # | Topic | Status |
@@ -30,7 +30,7 @@ Next drill: **Drill 12 — dot product -> cosine similarity**
 | 9 | broadcasting (array + row, array * column) | DONE 2026-11-30 |
 | 10 | boolean masks (arr[arr > 3]) | DONE 2026-12-01 |
 | 11 | dot / cross / inner / outer | DONE 2026-12-02 |
-| 12 | dot product -> cosine similarity | |
+| 12 | dot product -> cosine similarity | DONE 2026-12-07 |
 | 13 | argsort -> top-k indices | |
 | 14 | softmax, normalize (L2 / min-max) | |
 | 15+ | timed mixed problems: HackerRank NumPy track, then AI-style problems | |
@@ -90,3 +90,8 @@ Next drill: **Drill 12 — dot product -> cosine similarity**
 - `np.dot(a, b)` = multiply pairs then add -> ONE number (32); JS `a.reduce((s,x,i)=>s+x*b[i],0)`. `np.inner` = same for 1-D. On matrices `np.dot(A,B)` = matrix multiply (= A @ B) -> [[19 22] [43 50]].
 - `np.outer(a, b)` = multiplication table, a down the side, b across the top -> 3x3 grid; JS `a.map(x => b.map(y => x*y))`. Didn't land until shown as a labelled table.
 - `np.cross` = 3-D vector at right angles (CAD surface normals) -> [-3 6 -3]; HackerRank only, don't memorise the formula.
+
+### Drill 12 — 2026-12-07 — cosine similarity
+- Cosine = do two arrows point the same way? Basket analogy: [1,2,3] vs [2,4,6] = same taste, bigger basket -> 1.0; opposite -> -1.0; [3,2,1] -> 0.714.
+- `cos = np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b))`; norm = length of the arrow = sqrt(1+4+9) = 3.742. Dividing removes length, keeps direction (= meaning in embeddings).
+- My slips: `query = [...], doc_a = [...]` on one line = SyntaxError (one `=` per line); loop variable `doc` comes from `for doc in docs`.

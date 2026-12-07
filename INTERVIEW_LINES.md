@@ -166,3 +166,5 @@ Updated at the end of every session. Next session opens with ONE line said cold.
 - **Stateless model (Day 81):** "The model remembers nothing - every call resends the whole thread; the checkpointer is where history lives, which is why cost grows per turn."
 - **Resume gotcha (Day 80):** "On resume LangGraph re-runs the paused node from its first line, so nothing with a side effect may sit above interrupt() - otherwise it runs twice."
 
+## 19. Cosine similarity (Day 82)
+- **Cosine similarity (Day 82):** "Cosine compares direction, not length - the dot product divided by both lengths - so a one-line question and a long paragraph about the same topic score close to 1; that's the score a vector store ranks chunks by."

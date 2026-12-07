@@ -1221,3 +1221,12 @@ PART C2 two agent runs via asyncio.gather         -> wall clock  6.9s  (exactly 
 3. Claude is stateless: the agent node sends [SYSTEM] + the whole thread from Postgres on every call (proved with a print: 6 messages).
 4. A new message on a paused thread poisons it (tool_use with no tool_result -> Anthropic 400). Guard: `aget_state(config).interrupts` -> 409.
 5. Version an API when the contract changes; a fix that stops data corruption goes into the current endpoint.
+
+---
+## Day 82 - Cosine similarity (NumPy Drill 12) + STAR Q6 (2026-12-07, ~45 min)
+**One-liner:** cosine = dot / (length x length) - it measures direction (meaning) and divides out length (basket size).
+1. Basket analogy: [1,2,3] vs [2,4,6] = same taste, bigger basket -> 1.0; opposite -> -1.0; 0 = unrelated (right angle).
+2. `np.linalg.norm(v)` = length of the arrow = sqrt of the sum of squares -> norm([1,2,3]) = 3.742.
+3. Embeddings: direction carries meaning, length tracks wordiness -> Chroma ranks chunks by cosine to the question.
+4. Python: one `=` per line (only `a, b = 1, 2` unpacking is one-line); a `for doc in docs` loop variable holds one item per pass.
+5. STAR ambiguity answers need a move that REDUCES ambiguity (real examples, definition of correct, working demo) + a result with a number.
