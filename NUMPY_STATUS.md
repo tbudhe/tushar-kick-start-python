@@ -1,6 +1,6 @@
 # NUMPY_STATUS.md — NumPy daily drills (SINGLE SOURCE OF TRUTH for NumPy)
 
-Last Updated: 2026-12-07 (Drill 12 done - cosine similarity)
+Last Updated: 2026-12-09 (Drill 13 done - argsort top-k)
 Linked from: STATUS.md -> "NUMPY DAILY" line (this file lives at repo root)
 
 ## WHY
@@ -14,7 +14,7 @@ I switched to TypeScript because I wasn't comfortable. Goal: NumPy muscle memory
 - One new idea per drill. Started from zero on 2026-11-13.
 
 ## CURRENT POSITION
-Next drill: **Drill 13 — argsort -> top-k indices**
+Next drill: **Drill 14 — softmax, normalize (L2 / min-max)**
 
 ## LADDER (two goals: HackerRank NumPy track + AI-style NumPy)
 | # | Topic | Status |
@@ -31,7 +31,7 @@ Next drill: **Drill 13 — argsort -> top-k indices**
 | 10 | boolean masks (arr[arr > 3]) | DONE 2026-12-01 |
 | 11 | dot / cross / inner / outer | DONE 2026-12-02 |
 | 12 | dot product -> cosine similarity | DONE 2026-12-07 |
-| 13 | argsort -> top-k indices | |
+| 13 | argsort -> top-k indices | DONE 2026-12-09 |
 | 14 | softmax, normalize (L2 / min-max) | |
 | 15+ | timed mixed problems: HackerRank NumPy track, then AI-style problems | |
 
@@ -95,3 +95,7 @@ Next drill: **Drill 13 — argsort -> top-k indices**
 - Cosine = do two arrows point the same way? Basket analogy: [1,2,3] vs [2,4,6] = same taste, bigger basket -> 1.0; opposite -> -1.0; [3,2,1] -> 0.714.
 - `cos = np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b))`; norm = length of the arrow = sqrt(1+4+9) = 3.742. Dividing removes length, keeps direction (= meaning in embeddings).
 - My slips: `query = [...], doc_a = [...]` on one line = SyntaxError (one `=` per line); loop variable `doc` comes from `for doc in docs`.
+
+### Drill 13 — 2026-12-09 — argsort -> top-k
+File: numpy_drills/drill13.py. Output matched: argsort [0 2 3 1] / descending [1 3 2 0] / top 2 indices [1 3] / top 2 scores [0.9 0.7].
+Slip: first prediction gave the sorted SCORES (np.sort) instead of POSITIONS -> position table fixed it. Shortcut: np.argsort(-scores)[:k].

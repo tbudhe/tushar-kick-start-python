@@ -1,6 +1,6 @@
 STATUS.md — Tushar's AI Learning (SINGLE SOURCE OF TRUTH)
 
-Last Updated: 2026-12-07 (Day 82 - NumPy Drill 12 cosine + STAR Q6 3/8; resume rewrite already done; Dockerfile skipped)
+Last Updated: 2026-12-09 (Day 83 - NumPy Drill 13 argsort top-k + STAR Q6 filled + MSSP copilot agent design as interview answer)
 
 RULE FOR CLAUDE: "CURRENT STATUS" here overrides ALL other documents. If any doc conflicts, this file wins.
 
@@ -31,6 +31,14 @@ Sep 2026: Phase 2 complete (tool use, LangChain/LlamaIndex, Project 2 hardened) 
 
 CURRENT STATUS
 DECISIONS 11-27: (a) DSA interview language = PYTHON, never switch mid-interview. (b) DSA practice with NO AI/autocomplete, timer on; on a failing test, trace one input by hand before changing logic. (c) HM/behavioral: headline that repeats the question + end with check-back "Does that answer what you were looking for?". (d) After AI course: DSA + system design (AI + distributed) + STAR; he will update project instructions.
+Day: 83 COMPLETE (2026-12-09, 10:32-11:27) | Week: PHASE 3, week 2 | Next session = Day 84.
+Day 83: NumPy Drill 13 (argsort -> top-k) DONE - all 4 lines matched (argsort [0 2 3 1] / descending [1 3 2 0] / top 2 [1 3] / scores [0.9 0.7]). First prediction gave sorted SCORES not POSITIONS -> position table fixed it. Payoff: `chunks @ query` + argsort = exact KNN. Shortcut: np.argsort(-scores)[:k].
+STAR Q6 BRACKETS FILLED (no gaps): 5 req/day x 2h = ~10 dev-hours/day; prototype via Contentful MCP in ~1 week, demoed to Director; LIVE + marketing approved project & budget; change now ~5 min (2h -> 5 min = headline). Cold retry still owed.
+MSSP COPILOT = AI SD ANSWER FROM HIS REAL BUILD (his ask: ReAct, deploy, logging, prompt builder, HITL, evals): ReAct via Claude + Contentful MCP; ambiguous request -> lists AutoCAD pages, user picks; prompt = system prompt + content-change template; HITL = 'publish for review' (agent never publishes); LangSmith + LLM judge, Splunk; success rate + MANDATORY admin feedback after submit; AWS EKS, Jenkins CI, Argo CD, DynamoDB request tracking, S3 uploads. 100-STEP CAP = dependency-ordered cloning of linked Contentful entries (children first, then link - like FK inserts). Lines in INTERVIEW_LINES section 21. OPEN gap 2: what else is in the prompt (brand rules? current entry? examples?). Next I'd add: golden-set eval gate in CI (Day 77 pattern).
+Quiz Day 83: 2/3 - Q1 right (Paused thread guard - 3rd try, add 'aget_state'), Q2 right (direction not length; tied to chunk ranking), Q3 missed (norm([1,2,3]) = 3.742).
+MORALE (11:26): "feeling lost, little fear of rejections". Do NOT open Day 84 with a pep talk - open with the quiz.
+DAY 84 OPENING (max 3 single-part Qs): (1) say section 21 'Why 100 steps' line cold; (2) what does np.argsort return - scores or positions? (positions); (3) in the MSSP copilot, who clicks publish? (a human - 'publish for review'). Next: say MSSP design 2-min version cold (timed) OR STAR Q7; NumPy Drill 14 (softmax / normalize). Job search first continues (~till 12-16). STILL OWED: Day 77 exercise.
+--- history below ---
 Day: 82 COMPLETE (2026-12-07, 10:46-11:31) | Week: PHASE 3, week 2 | Next session = Day 83.
 Day 82: RESUME REWRITE was already DONE (he confirmed; not logged before). Project 4 Dockerfile started, then SKIPPED (his call: "fine with my docker skills") - .dockerignore + Dockerfile blocks given in chat, NOT on disk (.venv 1.8G + .git 878M = 2.8G build context without .dockerignore). Pivoted to NumPy + STAR.
 NumPy Drill 12 (cosine) DONE - output matched. He didn't know why cosine exists -> SHOPPING-BASKET analogy landed (same mix, bigger basket = 1.0; direction = meaning, length divided out). Slips: typed Claude's plain-Python 'shape' block as drill code (Claude's fault - NEW RULE: label shape blocks '# reference only - don't type'); comma-chained assignments on one line = SyntaxError; replacing line 1 deleted `docs = [...]`.

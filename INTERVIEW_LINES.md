@@ -168,3 +168,13 @@ Updated at the end of every session. Next session opens with ONE line said cold.
 
 ## 19. Cosine similarity (Day 82)
 - **Cosine similarity (Day 82):** "Cosine compares direction, not length - the dot product divided by both lengths - so a one-line question and a long paragraph about the same topic score close to 1; that's the score a vector store ranks chunks by."
+
+## 20. argsort -> top-k (Day 83)
+- **Top-k (Day 83):** "argsort returns positions, not scores - flip it and slice k, and those positions map back to chunk IDs; scores @ query plus argsort is exact KNN, and a vector DB does the same with an HNSW index."
+
+## 21. MSSP copilot - agent design end to end (Day 83, his real Autodesk build)
+- **ReAct in one line:** "The agent reasons, calls a Contentful tool through MCP, reads the result, and repeats - and when the request is ambiguous, like 'update the AutoCAD hero banner', it lists the matching pages and asks the user to pick instead of guessing."
+- **HITL:** "The agent never publishes - it drafts, and a human clicks 'publish for review', so nothing reaches the live site unapproved."
+- **Evals + observability:** "LangSmith traces every step with an LLM judge, Splunk has the service logs, and admin feedback after every submit is mandatory, so success rate is measured on real requests."
+- **Deploy:** "It runs on AWS EKS - Jenkins for CI, Argo for CD - with DynamoDB for request tracking and S3 for uploads."
+- **Why 100 steps:** "A Contentful page is a tree of linked entries, so cloning one means walking the references - the agent creates the linked entries first, then wires the links, like inserting child rows before the foreign key points to them; that walk takes many tool calls, so the loop is capped at 100 steps as a safety net."

@@ -1230,3 +1230,12 @@ PART C2 two agent runs via asyncio.gather         -> wall clock  6.9s  (exactly 
 3. Embeddings: direction carries meaning, length tracks wordiness -> Chroma ranks chunks by cosine to the question.
 4. Python: one `=` per line (only `a, b = 1, 2` unpacking is one-line); a `for doc in docs` loop variable holds one item per pass.
 5. STAR ambiguity answers need a move that REDUCES ambiguity (real examples, definition of correct, working demo) + a result with a number.
+
+---
+## Day 83 - argsort top-k (NumPy Drill 13) + STAR Q6 + MSSP copilot design (2026-12-09, ~55 min)
+**One-liner:** argsort returns positions, not scores - flip with [::-1], slice [:k], and the positions map back to chunk IDs.
+1. `np.argsort(scores)` = positions sorted low -> high; `[::-1]` = highest first; `[:k]` = top k; `scores[top]` = fancy indexing (like `top.map(i => scores[i])`).
+2. `chunks @ query` + argsort = exact KNN; a vector DB does the same with an HNSW index (ANN). One-step: `np.argsort(-scores)[:k]`.
+3. STAR Q6: 5 req/day x 2h -> ~5 min per change; prototype via Contentful MCP in ~1 week, demoed to Director; live + budget approved.
+4. MSSP copilot design: ReAct (Claude + Contentful MCP), ask-when-ambiguous, template prompt, human 'publish for review', LangSmith + Splunk, success rate + mandatory feedback, EKS / Jenkins / Argo.
+5. Cloning linked Contentful entries = dependency order (create children, then link - like FK inserts) -> many tool calls -> 100-step cap.
