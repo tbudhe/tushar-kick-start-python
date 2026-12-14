@@ -1,6 +1,6 @@
 # STAR_STATUS.md — Behavioral (STAR) daily practice (SINGLE SOURCE OF TRUTH for STAR)
 
-Last Updated: 2026-12-07 (Q6 attempt 1 = 3/8 - Autodesk MSSP copilot banked with brackets)
+Last Updated: 2026-12-14 (Q7 attempt 1 = 4/8 - Confluent -> Apache Kafka migration banked with brackets)
 Linked from: STATUS.md -> "STAR DAILY" line (this file lives at repo root)
 
 ## WHY
@@ -20,7 +20,7 @@ answering before thinking, too much "we", no number in the Result.
 - R (~20s): a number + one line of what I learned.
 
 ## CURRENT POSITION
-Next: **Q7 — influenced a technical decision across teams (attempt 1)**. Q6 banked at 3/8 - fill its <brackets> (hours per change, N examples, the hidden requirement, days to start, outcome number) before the 2nd pass. Q5 banked at 4/8 - fill its <brackets> before the 2nd pass. Q4 banked at 4/8 - fill its <brackets> (CPC/CPF objection, real rollout steps + days, outcome number) before the 2nd pass.
+Next: **Q8 — learned a new technology quickly (attempt 1)**. Q7 banked at 4/8 - brackets FILLED 12-14; retry cold in the 2nd pass. Q6 banked at 3/8 - fill its <brackets> (hours per change, N examples, the hidden requirement, days to start, outcome number) before the 2nd pass. Q5 banked at 4/8 - fill its <brackets> before the 2nd pass. Q4 banked at 4/8 - fill its <brackets> (CPC/CPF objection, real rollout steps + days, outcome number) before the 2nd pass.
 
 ## LADDER (10 questions)
 | # | Question | Likely story | Score | Status |
@@ -31,7 +31,7 @@ Next: **Q7 — influenced a technical decision across teams (attempt 1)**. Q6 ba
 | 4 | Led without formal authority | Scan & Go: getting downstream teams CPC + CPF to support old+new contract during % rollout | 3/8 -> 3/8 -> 4/8 | banked; fill brackets, retry cold in 2nd pass |
 | 5 | Delivered under a tight deadline | Scan & Go launch blocked by PCI 1 week out -> 1-club launch | 4/8 | banked; fill brackets, retry cold in 2nd pass |
 | 6 | Ambiguous requirements | Autodesk MSSP marketing copilot (Contentful agent) | 3/8 | banked; fill brackets, retry cold in 2nd pass |
-| 7 | Influenced a technical decision across teams | | | |
+| 7 | Influenced a technical decision across teams | Walmart: Confluent Kafka -> secured Apache Kafka (LZ4), 2-topic pilot of 18 | 4/8 | banked, brackets filled; retry cold in 2nd pass |
 | 8 | Learned a new technology quickly | GenAI/agents at Autodesk; ALT: YUNextGenAI cold-email agent (LinkedIn leads -> lead-gen 250/day -> validate vs golden dataset -> graph dataset -> 3 domains + custom templates -> 3 clients onboarded) | | |
 | 9 | Difficult stakeholder | | | |
 | 10 | Mentored someone / raised the team's bar | | | |
@@ -81,6 +81,13 @@ Second, I split the work: clear stories got points and went into the sprint; eve
 Third, I didn't wait for a full spec - in about a week I built a prototype by connecting Claude to the Contentful MCP server, and demoed it to the Director on a real request, so leadership reacted to working output, not a document.
 Result: the copilot is live, and marketing approved the project and its budget. A change that took a developer 2 hours now takes a marketer a few prompts - about 5 minutes. What I learned: with vague requirements I don't wait for a perfect spec - I anchor on real examples, ship the clear part, and let a working demo answer the rest."
 
+### Q7 — Influenced across teams: Confluent -> secured Apache Kafka (~90s, facts filled 2026-12-14)
+"At Walmart, my product ran 18 Kafka topics on Confluent Kafka, including checkout and email receipts. The Kafka platform team launched a secured Apache Kafka offering with LZ4 compression, but no one had shown it was safe for our workloads. I owned the evaluation and getting our principal engineer and architect to agree to the move.
+First, I picked 2 of the 18 topics as a pilot - checkout and email receipts - instead of debating all of them.
+Second, I benchmarked LZ4 on both clusters and tested failover: messages shrank from 1.4 KB to 0.9 KB, throughput went from 300 to 450 messages per second, and rebalancing after a broker failure dropped from about 3 seconds to under 1 - all validated in Grafana.
+Third, I wrote a one-page cost and performance comparison, reviewed it with the principal and architect, and they approved Apache Kafka as the standard. I migrated the 2 pilot services myself and turned the other 16 into stories in our 20% improvement budget, helping each developer with config and stress tests.
+Result: all 18 topics moved within two more sprints with 4 developers, cost dropped 50%, and throughput rose from 300 to 450 messages per second. What I learned: a small pilot with real numbers moves a cross-team decision faster than any argument."
+
 ## LOG
 - 2026-11-18: track created; Q1 asked.
 - 2026-11-18: Q1 attempt 1 = 3/8 (S1 T0 A1 R1). Told the Azure outage/failover story; it fits an INCIDENT question better than a PERFORMANCE one. Banked as the story for 'production incident'. Fixes: T must say what I owned; use 'automated region failover', not 'canary'; R needs a number; drop 'trademark'.
@@ -94,3 +101,5 @@ Result: the copilot is live, and marketing approved the project and its budget. 
 - 2026-12-02: Q5 attempt 1 = 4/8 (S1 T1 A1 R1). Strong shape (deadline + blocker + limited launch). Fixes: stake (Walmart+) belongs in S; T = one line of what I owned; KEY DIRECTION WAS BACKWARDS (encrypt with server PUBLIC key, decrypt with PRIVATE); don't say 'exposing the key' or 'leadership voted then I convinced security' - say security signed off on a limited scope with a fix date; R needs a lesson, fewer 'we'.
 - 2026-12-07: Q6 attempt 1 = 3/8 (S1 T1 A1 R0). Real moves (PO/PM meeting, clear vs unclear stories, Slack channel) but process, not ambiguity-reduction. Fixes: first sentence must make sense without knowing Contentful + stakes (hours of manual dev edits); T = what I owned; add a move that reduces ambiguity (real examples / definition of correct / working demo); R needs an outcome + number, 'started work' is not a result.
 - 2026-12-09: Q6 brackets filled (5 req/day x 2h = ~10 dev-h/day; prototype via Contentful MCP in ~1 week, demoed to Director; live + project & budget approved). Change time now ~5 min (a few prompts).
+- 2026-12-14: Q7 attempt 1 = 4/8 (S1 T0 A2 R1). Best A yet (2-of-18 pilot, LZ4 + failover benchmark, cost/perf doc to principal + architect, 16 topics as stories in 20% budget). Fixes: say CONFLUENT not 'Confluence' (the wiki); S needs stakes; T was a question - say what I owned; 'compression very accurate' -> name the real win (LZ4 is lossless on both); 'they got impressed' -> 'approved as the standard'; R: 50% of what / 30% of what, N of 18 migrated, add a lesson.
+- 2026-12-14: Q7 brackets filled - 1.4 KB -> 0.9 KB, 300 -> 450 msg/s (Grafana), rebalance ~3s -> <1s, all 18 topics moved in 2 more sprints with 4 devs. Note: 300 -> 450 is +50%, not the 30% said earlier - story uses the raw numbers.

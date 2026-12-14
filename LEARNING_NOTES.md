@@ -1239,3 +1239,12 @@ PART C2 two agent runs via asyncio.gather         -> wall clock  6.9s  (exactly 
 3. STAR Q6: 5 req/day x 2h -> ~5 min per change; prototype via Contentful MCP in ~1 week, demoed to Director; live + budget approved.
 4. MSSP copilot design: ReAct (Claude + Contentful MCP), ask-when-ambiguous, template prompt, human 'publish for review', LangSmith + Splunk, success rate + mandatory feedback, EKS / Jenkins / Argo.
 5. Cloning linked Contentful entries = dependency order (create children, then link - like FK inserts) -> many tool calls -> 100-step cap.
+
+---
+## Day 84 - L2 normalize (NumPy Drill 15) + STAR Q7 + MSSP A/B detail (2026-12-14, ~80 min)
+**One-liner:** a norm is a vector's length; divide by it and you get a unit vector, so normalized embeddings make cosine a plain dot product.
+1. `np.linalg.norm([3, 4])` = sqrt(9 + 16) = 5.0 (3 east, 4 north -> straight line 5). `v / norm` = [0.6 0.8], length 1.0.
+2. Normalize once at write time -> cosine = `np.dot(q_unit, d_unit)` (vector DBs store unit vectors). `round(x, 3)` = 3 decimal places, like toFixed(3).
+3. STAR Q7 (influence across teams): Confluent -> secured Apache Kafka; 2-of-18 pilot, LZ4 1.4 KB -> 0.9 KB, 300 -> 450 msg/s, rebalance ~3s -> <1s, all 18 moved in 2 sprints, cost -50%. Say CONFLUENT, not Confluence.
+4. Check the math before saying a percent: 300 -> 450 is +50%, not 30% - say the raw numbers.
+5. MSSP HITL is stronger than 'a human clicks publish': the marketer runs an A/B experiment on the draft first, then publishes.

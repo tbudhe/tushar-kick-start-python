@@ -1,6 +1,6 @@
 # NUMPY_STATUS.md — NumPy daily drills (SINGLE SOURCE OF TRUTH for NumPy)
 
-Last Updated: 2026-12-09 (Drill 13 done - argsort top-k)
+Last Updated: 2026-12-14 (Drill 14 softmax + Drill 15 L2 normalize done)
 Linked from: STATUS.md -> "NUMPY DAILY" line (this file lives at repo root)
 
 ## WHY
@@ -14,7 +14,7 @@ I switched to TypeScript because I wasn't comfortable. Goal: NumPy muscle memory
 - One new idea per drill. Started from zero on 2026-11-13.
 
 ## CURRENT POSITION
-Next drill: **Drill 14 — softmax, normalize (L2 / min-max)**
+Next drill: **Drill 16 — min-max normalize (scale to 0..1)**
 
 ## LADDER (two goals: HackerRank NumPy track + AI-style NumPy)
 | # | Topic | Status |
@@ -32,8 +32,10 @@ Next drill: **Drill 14 — softmax, normalize (L2 / min-max)**
 | 11 | dot / cross / inner / outer | DONE 2026-12-02 |
 | 12 | dot product -> cosine similarity | DONE 2026-12-07 |
 | 13 | argsort -> top-k indices | DONE 2026-12-09 |
-| 14 | softmax, normalize (L2 / min-max) | |
-| 15+ | timed mixed problems: HackerRank NumPy track, then AI-style problems | |
+| 14 | softmax (exp -> divide by sum -> argmax) | DONE 2026-12-11 |
+| 15 | L2 normalize -> unit vector, cosine = plain dot | DONE 2026-12-14 |
+| 16 | min-max normalize (scale to 0..1) | |
+| 17+ | timed mixed problems: HackerRank NumPy track, then AI-style problems | |
 
 ## DRILL LOG (max 3 lines each)
 ### Drill 1 — 2026-11-13 — arrays and shape
@@ -99,3 +101,12 @@ Next drill: **Drill 14 — softmax, normalize (L2 / min-max)**
 ### Drill 13 — 2026-12-09 — argsort -> top-k
 File: numpy_drills/drill13.py. Output matched: argsort [0 2 3 1] / descending [1 3 2 0] / top 2 indices [1 3] / top 2 scores [0.9 0.7].
 Slip: first prediction gave the sorted SCORES (np.sort) instead of POSITIONS -> position table fixed it. Shortcut: np.argsort(-scores)[:k].
+
+### Drill 14 — 2026-12-11 — softmax
+File: numpy_drills/drill14.py. logits [2.0 1.0 0.1] -> exp [7.389 2.718 1.105] -> divide by sum -> probs [0.659 0.242 0.099], sum 1.0, winner 0. (Logged 12-14; output confirmation not pasted.)
+
+### Drill 15 — 2026-12-14 — L2 normalize
+File: numpy_drills/drill15.py. All 4 lines matched: norm 5.0 / unit [0.6 0.8] / unit norm 1.0 / cos via dot 1.0.
+- norm = length of the arrow (3 east, 4 north -> straight line 5). unit = v / norm -> same direction, length 1.
+- Payoff: normalize once at write time -> cosine is a plain dot (vector DBs store unit vectors). Like converting prices to USD once.
+- His Qs: 'what is norm?' (Pythagoras); round(x, 3) = 3 decimal places (like toFixed(3)), not array length.

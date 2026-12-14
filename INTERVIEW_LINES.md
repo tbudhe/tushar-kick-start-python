@@ -178,3 +178,7 @@ Updated at the end of every session. Next session opens with ONE line said cold.
 - **Evals + observability:** "LangSmith traces every step with an LLM judge, Splunk has the service logs, and admin feedback after every submit is mandatory, so success rate is measured on real requests."
 - **Deploy:** "It runs on AWS EKS - Jenkins for CI, Argo for CD - with DynamoDB for request tracking and S3 for uploads."
 - **Why 100 steps:** "A Contentful page is a tree of linked entries, so cloning one means walking the references - the agent creates the linked entries first, then wires the links, like inserting child rows before the foreign key points to them; that walk takes many tool calls, so the loop is capped at 100 steps as a safety net."
+- **HITL + A/B (Day 84):** "The agent only drafts; the marketer runs an A/B experiment on the draft and publishes only when the numbers hold up - so a human approves with real data, not a guess."
+
+## 22. L2 normalize (Day 84)
+- **Normalize:** "A norm is a vector's length; dividing by it gives a unit vector with the same direction, so once embeddings are normalized at write time, cosine similarity is just a dot product - which is why vector databases store unit vectors."

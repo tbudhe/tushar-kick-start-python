@@ -1,6 +1,6 @@
 STATUS.md — Tushar's AI Learning (SINGLE SOURCE OF TRUTH)
 
-Last Updated: 2026-12-09 (Day 83 - NumPy Drill 13 argsort top-k + STAR Q6 filled + MSSP copilot agent design as interview answer)
+Last Updated: 2026-12-14 (Day 84 - STAR Q7 banked + filled, NumPy Drill 15 L2 normalize, Drill 14 softmax logged; Amazon OA practice next)
 
 RULE FOR CLAUDE: "CURRENT STATUS" here overrides ALL other documents. If any doc conflicts, this file wins.
 
@@ -31,6 +31,13 @@ Sep 2026: Phase 2 complete (tool use, LangChain/LlamaIndex, Project 2 hardened) 
 
 CURRENT STATUS
 DECISIONS 11-27: (a) DSA interview language = PYTHON, never switch mid-interview. (b) DSA practice with NO AI/autocomplete, timer on; on a failing test, trace one input by hand before changing logic. (c) HM/behavioral: headline that repeats the question + end with check-back "Does that answer what you were looking for?". (d) After AI course: DSA + system design (AI + distributed) + STAR; he will update project instructions.
+Day: 84 COMPLETE (2026-12-14, 09:57-11:25) | Week: PHASE 3, week 2 | Next session = Day 85.
+Day 84: STAR Q7 attempt 1 = 4/8 (S1 T0 A2 R1) - Confluent -> secured Apache Kafka, 2-of-18 pilot; best Action yet. Brackets filled same session: LZ4 1.4 KB -> 0.9 KB, 300 -> 450 msg/s (Grafana), rebalance ~3s -> <1s, all 18 topics in 2 more sprints with 4 devs, cost -50%. Slips: said 'Confluence' (the wiki) for Confluent; said 30% for 300 -> 450 (= +50%) - story uses raw numbers.
+NumPy Drill 15 (L2 normalize) DONE - all 4 lines matched (norm 5.0 / unit [0.6 0.8] / unit norm 1.0 / cos via dot 1.0). His Qs: 'what is norm?' -> Pythagoras 3-4-5; round(x, 3) = decimal places. Drill 14 (softmax, drill14.py dated 12-11) logged as done; output not pasted.
+MSSP detail (new): marketer runs an A/B experiment on the draft before 'publish changes' - added to INTERVIEW_LINES section 21.
+Quiz Day 84: 2.5/3 - Q1 half (had the tree; missed children-first order + 'cap = safety net'), Q2 right (positions), Q3 right (human publishes).
+DAY 85 OPENING (max 3 single-part Qs): (1) say section 22 'Normalize' line cold; (2) what is np.linalg.norm([3, 4])? (5.0); (3) in STAR Q7, what does 300 -> 450 msg/s come to as a percent? (+50%). Next: Amazon OA practice (Amazon.md is the mock-interviewer spec) started 12-14 after this close; NumPy Drill 16 (min-max); STAR Q8 (learned new tech fast). Job search first continues (~till 12-16). STILL OWED: Day 77 exercise.
+--- history below ---
 Day: 83 COMPLETE (2026-12-09, 10:32-11:27) | Week: PHASE 3, week 2 | Next session = Day 84.
 Day 83: NumPy Drill 13 (argsort -> top-k) DONE - all 4 lines matched (argsort [0 2 3 1] / descending [1 3 2 0] / top 2 [1 3] / scores [0.9 0.7]). First prediction gave sorted SCORES not POSITIONS -> position table fixed it. Payoff: `chunks @ query` + argsort = exact KNN. Shortcut: np.argsort(-scores)[:k].
 STAR Q6 BRACKETS FILLED (no gaps): 5 req/day x 2h = ~10 dev-hours/day; prototype via Contentful MCP in ~1 week, demoed to Director; LIVE + marketing approved project & budget; change now ~5 min (2h -> 5 min = headline). Cold retry still owed.
