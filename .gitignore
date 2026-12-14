@@ -34,3 +34,6 @@ memory.db
 project3.db
 Claude outputs/
 published.txt
+
+# Django practice DBs
+db.sqlite3
