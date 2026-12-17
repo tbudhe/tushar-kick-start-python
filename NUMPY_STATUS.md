@@ -1,6 +1,6 @@
 # NUMPY_STATUS.md — NumPy daily drills (SINGLE SOURCE OF TRUTH for NumPy)
 
-Last Updated: 2026-12-14 (Drill 14 softmax + Drill 15 L2 normalize done)
+Last Updated: 2026-12-17 (Drill 16 min-max done - concept ladder COMPLETE)
 Linked from: STATUS.md -> "NUMPY DAILY" line (this file lives at repo root)
 
 ## WHY
@@ -14,7 +14,7 @@ I switched to TypeScript because I wasn't comfortable. Goal: NumPy muscle memory
 - One new idea per drill. Started from zero on 2026-11-13.
 
 ## CURRENT POSITION
-Next drill: **Drill 16 — min-max normalize (scale to 0..1)**
+Next drill: **Drill 17 — timed mixed problems (HackerRank NumPy track first)**. Concept ladder 1-16 COMPLETE 2026-12-17.
 
 ## LADDER (two goals: HackerRank NumPy track + AI-style NumPy)
 | # | Topic | Status |
@@ -34,7 +34,7 @@ Next drill: **Drill 16 — min-max normalize (scale to 0..1)**
 | 13 | argsort -> top-k indices | DONE 2026-12-09 |
 | 14 | softmax (exp -> divide by sum -> argmax) | DONE 2026-12-11 |
 | 15 | L2 normalize -> unit vector, cosine = plain dot | DONE 2026-12-14 |
-| 16 | min-max normalize (scale to 0..1) | |
+| 16 | min-max normalize (scale to 0..1) | DONE 2026-12-17 |
 | 17+ | timed mixed problems: HackerRank NumPy track, then AI-style problems | |
 
 ## DRILL LOG (max 3 lines each)
@@ -110,3 +110,9 @@ File: numpy_drills/drill15.py. All 4 lines matched: norm 5.0 / unit [0.6 0.8] / 
 - norm = length of the arrow (3 east, 4 north -> straight line 5). unit = v / norm -> same direction, length 1.
 - Payoff: normalize once at write time -> cosine is a plain dot (vector DBs store unit vectors). Like converting prices to USD once.
 - His Qs: 'what is norm?' (Pythagoras); round(x, 3) = 3 decimal places (like toFixed(3)), not array length.
+
+### Drill 16 — 2026-12-17 — min-max normalize
+File: numpy_drills/drill16.py. Loop + NumPy both matched: [0. 0.25 0.5 1.], check 0.0 1.0.
+- Formula: (x - min) / (max - min). Top shifts smallest to 0; bottom (the range) squeezes biggest to 1. Why: blend BM25 (12.4) with cosine (0.83) in hybrid search.
+- My bug: `min = a[0]` / `max = a[-1]` shadowed the built-ins -> `max(...)` = 'int' object is not callable. Never name variables min/max/sum/list. Also a[0]/a[-1] only works if sorted.
+- drill16b.py hybrid blend DONE: blended [0.922 0.5 0.253] -> winner 0. Slip: `min(blended)` = lowest SCORE; winner = `np.argmax` = POSITION of highest.

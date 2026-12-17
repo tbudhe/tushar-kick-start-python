@@ -1248,3 +1248,13 @@ PART C2 two agent runs via asyncio.gather         -> wall clock  6.9s  (exactly 
 3. STAR Q7 (influence across teams): Confluent -> secured Apache Kafka; 2-of-18 pilot, LZ4 1.4 KB -> 0.9 KB, 300 -> 450 msg/s, rebalance ~3s -> <1s, all 18 moved in 2 sprints, cost -50%. Say CONFLUENT, not Confluence.
 4. Check the math before saying a percent: 300 -> 450 is +50%, not 30% - say the raw numbers.
 5. MSSP HITL is stronger than 'a human clicks publish': the marketer runs an A/B experiment on the draft first, then publishes.
+
+---
+## Day 85 - Min-max normalize (NumPy Drill 16) - NumPy concept ladder COMPLETE (2026-12-17, ~55 min)
+**One-liner:** min-max = (x - min) / (max - min) - shifts the smallest to 0, squeezes the biggest to 1, so scores on different scales can be blended.
+1. Top `x - min` shifts the smallest to 0; bottom `max - min` (the range) scales the biggest to 1. [10,20,30,50] -> [0. 0.25 0.5 1.].
+2. Why in AI: hybrid search - BM25 scores (12.4) and cosine scores (0.83) live on different scales; min-max both to 0..1 before blending.
+3. NumPy: `(arr - arr.min()) / (arr.max() - arr.min())` - broadcasting does the loop. Use `arr.min()`, not Python's `min(arr)`.
+4. Python trap: `min = a[0]` / `max = a[-1]` overwrite the built-ins -> `max(...)` = 'int' object is not callable. Never name variables min/max/sum/list/open. a[0]/a[-1] is min/max only if sorted.
+5. Formula -> code: write the formula as a comment first, then type it term by term; a formula has no state, so no running variable.
+

@@ -1,6 +1,6 @@
 STATUS.md — Tushar's AI Learning (SINGLE SOURCE OF TRUTH)
 
-Last Updated: 2026-12-14 (Day 84 - STAR Q7 banked + filled, NumPy Drill 15 L2 normalize, Drill 14 softmax logged; Amazon OA practice next)
+Last Updated: 2026-12-17 (Day 85 - NumPy Drill 16 min-max DONE = NumPy concept ladder 1-16 COMPLETE; Drill 17 timed problems next)
 
 RULE FOR CLAUDE: "CURRENT STATUS" here overrides ALL other documents. If any doc conflicts, this file wins.
 
@@ -31,6 +31,13 @@ Sep 2026: Phase 2 complete (tool use, LangChain/LlamaIndex, Project 2 hardened) 
 
 CURRENT STATUS
 DECISIONS 11-27: (a) DSA interview language = PYTHON, never switch mid-interview. (b) DSA practice with NO AI/autocomplete, timer on; on a failing test, trace one input by hand before changing logic. (c) HM/behavioral: headline that repeats the question + end with check-back "Does that answer what you were looking for?". (d) After AI course: DSA + system design (AI + distributed) + STAR; he will update project instructions.
+Day: 85 COMPLETE (2026-12-17, 09:52-10:49) | Week: PHASE 3, week 2 | Next session = Day 86.
+Day 85: NUMPY DRILL 16 (min-max) DONE -> NUMPY CONCEPT LADDER 1-16 COMPLETE (started 11-13). drill16.py: loop + NumPy both printed [0. 0.25 0.5 1.], check 0.0 1.0. He asked for the formula -> (x - min) / (max - min) trace table. First draft: `min = a[0]` / `max = a[-1]` shadowed the built-ins (-> 'int' object is not callable) + a running `x_min` (stateful loop for a stateless formula). Fixed with 3 lines in HIS style. Nits: `min(scaled)` -> `scaled.min()`; unused `import math`.
+MORALE (10:41 + 10:47): "I am just a crap" / "what's wrong with me?" - answered with the specific causes (Python shadowing gotcha + loop-with-state habit) and owned Claude's part (table given, not mapped to code; step 1 skipped). NEW METHOD: formula -> comment first -> type term by term. Do NOT open Day 86 with a pep talk - open with the quiz.
+Quiz Day 85: 2/3 - Q1 right (tighten: 'a norm is a vector's LENGTH'), Q2 missed (said 'positions' = argsort; norm([3,4]) = 5.0), Q3 right (+50%).
+DAY 86 OPENING (max 3 single-part Qs): (1) say section 23 'Min-max' line cold; (2) why did `max(x_min - x, 0)` crash in drill16 v1? (max was overwritten by an int); (3) min-max of [2, 4, 6]? ([0. 0.5 1.]). Next: NumPy Drill 17 = first TIMED HackerRank-style problem (10 min); Amazon OA practice (Amazon.md); STAR Q8 (learned new tech fast). STILL OWED: Day 77 exercise; Project 4 Dockerfile + CI image build (~1 session); classic SD mocks 0/6.
+EXERCISE DONE same session (11:14): drill16b.py all 4 matched; his slip = `min(blended)` for the winner (lowest SCORE) -> np.argmax (POSITION of highest) - Drill 13 lesson again. Original spec: NEW file numpy_drills/drill16b.py - hybrid blend. bm25 = [12.4, 3.1, 7.8], cos = [0.83, 0.91, 0.40]; min-max each, blended = 0.5*bm25_s + 0.5*cos_s, winner = argmax. Goal (np.round 3): bm25 [1. 0. 0.505] / cos [0.843 1. 0.] / blended [0.922 0.5 0.253] / winner 0.
+--- history below ---
 Day: 84 COMPLETE (2026-12-14, 09:57-11:25) | Week: PHASE 3, week 2 | Next session = Day 85.
 Day 84: STAR Q7 attempt 1 = 4/8 (S1 T0 A2 R1) - Confluent -> secured Apache Kafka, 2-of-18 pilot; best Action yet. Brackets filled same session: LZ4 1.4 KB -> 0.9 KB, 300 -> 450 msg/s (Grafana), rebalance ~3s -> <1s, all 18 topics in 2 more sprints with 4 devs, cost -50%. Slips: said 'Confluence' (the wiki) for Confluent; said 30% for 300 -> 450 (= +50%) - story uses raw numbers.
 NumPy Drill 15 (L2 normalize) DONE - all 4 lines matched (norm 5.0 / unit [0.6 0.8] / unit norm 1.0 / cos via dot 1.0). His Qs: 'what is norm?' -> Pythagoras 3-4-5; round(x, 3) = decimal places. Drill 14 (softmax, drill14.py dated 12-11) logged as done; output not pasted.

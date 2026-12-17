@@ -182,3 +182,12 @@ Updated at the end of every session. Next session opens with ONE line said cold.
 
 ## 22. L2 normalize (Day 84)
 - **Normalize:** "A norm is a vector's length; dividing by it gives a unit vector with the same direction, so once embeddings are normalized at write time, cosine similarity is just a dot product - which is why vector databases store unit vectors."
+
+## 23. Min-max normalize (Day 85)
+- **Min-max:** "Min-max scales every score to 0 to 1 with (x minus min) over (max minus min), which is how hybrid search blends BM25 scores with cosine scores that live on different scales."
+
+## 24. BM25 vs vectors - hybrid search (Day 85)
+- **When BM25:** "I use BM25 when exact words matter - IDs, error codes, product names, acronyms - because embeddings blur those; in production I run BM25 and vector search together and blend them, since each catches what the other misses."
+- **Combining scores:** "Two ways: min-max both score lists to 0-1 and take a weighted blend, or Reciprocal Rank Fusion, which ignores the scores and fuses only the ranks, so the scale problem disappears."
+- **My example:** "Revit error codes and Contentful entry IDs are exact-match cases, so BM25 finds them; 'make a wall taller' vs 'adjust wall height' is a meaning match, so vectors find that."
+
